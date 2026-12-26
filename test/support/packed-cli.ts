@@ -63,11 +63,13 @@ export function buildAndUnpackPackedCli(): PackedCli {
       sourceRoot,
     );
     const packOutput: unknown = JSON.parse(packResult.stdout);
-    if (!Array.isArray(packOutput) || !isJsonObject(packOutput[0])) {
+    // npm 12 keys the result by package name.
+    const metadata = isJsonObject(packOutput) ? Object.values(packOutput)[0] : undefined;
+    if (!isJsonObject(metadata)) {
       throw new Error("npm pack did not return package metadata");
     }
 
-    const filename = packOutput[0]["filename"];
+    const filename = metadata["filename"];
     if (!isString(filename) || filename.length === 0) {
       throw new Error("npm pack did not return a tarball filename");
     }

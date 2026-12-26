@@ -10,8 +10,8 @@ betterleaks = "2.0.3"
 cocogitto = "7.0.0"
 "github:jdx/arbitre" = "3.1.0"
 zizmor = "1.33.1"
-npm = "11.21.3"
-node = "22.24.0"
+npm = "12.2.3"
+node = "26.15.1"
 
 [shell_alias]
 "exa-search:local" = "node {{config_root}}/src/cli.ts"
